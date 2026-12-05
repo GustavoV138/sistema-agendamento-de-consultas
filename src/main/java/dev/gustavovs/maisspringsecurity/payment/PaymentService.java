@@ -47,10 +47,12 @@ public class PaymentService {
         return toPaymentResponse(paymentRepository.save(paymentFound));
     }
 
+    @Transactional
     public void confirmPayment(String id) {
         Payment paymentById = findPaymentByIdInternal(id);
 
         if (!paymentById.getIsDone()) paymentById.setIsDone(true);
+//        else throw new PaymentIsAlreadyDone();
     }
 
     public void deletePayment(String id) {

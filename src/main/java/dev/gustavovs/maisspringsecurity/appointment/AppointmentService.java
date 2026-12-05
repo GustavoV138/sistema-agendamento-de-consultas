@@ -119,6 +119,7 @@ public class AppointmentService {
         appointmentRepository.delete(byId);
     }
 
+    @Transactional
     public AppointmentResponseDTO markAppointmentAsCompleted(String id) {
         Appointment byId = findByIdInternal(id);
         byId.setSituation(AppointmentSituation.COMPLETED);
@@ -127,6 +128,7 @@ public class AppointmentService {
         return toAppointmentResponse(appointmentRepository.save(byId));
     }
 
+    @Transactional
     public List<PaymentResponseDTO> findAllAppointmentPayments(String id) {
         Appointment byId = findByIdInternal(id);
 
